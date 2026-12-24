@@ -19,10 +19,7 @@ export default function ComplaintDetails() {
 
   async function save() {
     try {
-      const updated = await updateComplaint(id, {
-        ...item,
-        status,
-      });
+      const updated = await updateComplaint(id, { status });
       setItem(updated);
       alert("Status updated!");
     } catch (err) {
