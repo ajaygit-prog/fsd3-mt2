@@ -113,6 +113,6 @@ fsd3-mt2/
 
 
 
-Backend URL= https://campus-complaint-backend-uguy.onrender.com
+Backend: https://campus-complaint-backend-uguy.onrender.com
 
-Fronted URL= https://campus-complaint-frontend-gpiu.onrender.com/
+Frontend: https://campus-complaint-frontend-gpiu.onrender.com/
