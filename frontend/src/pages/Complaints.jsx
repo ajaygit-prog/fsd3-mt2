@@ -8,22 +8,21 @@ export default function Complaints() {
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("");
 
-  async function load() {
-    try {
-      setItems(await getComplaints());
-    } catch (err) {
-      alert(err.message);
-    }
-  }
-
   useEffect(() => {
-    load();
+    getComplaints()
+      .then(setItems)
+      .catch((err) => alert(err.message));
   }, []);
 
   async function remove(id) {
     if (!window.confirm("Delete this complaint?")) return;
-    await deleteComplaint(id);
-    load();
+
+    try {
+      await deleteComplaint(id);
+      setItems(await getComplaints());
+    } catch (err) {
+      alert(err.message);
+    }
   }
 
   const filtered = useMemo(() => {
