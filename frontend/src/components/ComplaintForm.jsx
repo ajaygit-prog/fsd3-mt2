@@ -24,6 +24,7 @@ export default function ComplaintForm() {
   const [form, setForm] = useState(initial);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   function change(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -33,6 +34,7 @@ export default function ComplaintForm() {
     e.preventDefault();
     setError("");
     setMessage("");
+    setSubmitting(true);
 
     try {
       await createComplaint(form);
@@ -40,6 +42,8 @@ export default function ComplaintForm() {
       setForm(initial);
     } catch (err) {
       setError(err.message);
+    } finally {
+      setSubmitting(false);
     }
   }
 
@@ -109,7 +113,9 @@ export default function ComplaintForm() {
       {error && <p className="error full">{error}</p>}
       {message && <p className="success full">{message}</p>}
 
-      <button className="btn full">Submit Complaint</button>
+      <button className="btn full" disabled={submitting}>
+        {submitting ? "Submitting..." : "Submit Complaint"}
+      </button>
     </form>
   );
 }

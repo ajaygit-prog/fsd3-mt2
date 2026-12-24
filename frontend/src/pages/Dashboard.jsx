@@ -9,9 +9,14 @@ export default function Dashboard() {
     inProgress: 0,
     resolved: 0,
   });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    getDashboardStats().then(setStats).catch(console.error);
+    getDashboardStats()
+      .then(setStats)
+      .catch((err) => setError(err.message || "Failed to load dashboard"))
+      .finally(() => setLoading(false));
   }, []);
 
   const cards = [
@@ -33,11 +38,13 @@ export default function Dashboard() {
         </Link>
       </div>
 
+      {error && <p className="panel error">{error}</p>}
+
       <section className="stats-grid">
         {cards.map(([label, value]) => (
           <div className="stat-card" key={label}>
             <p>{label}</p>
-            <strong>{value}</strong>
+            <strong>{loading ? "..." : value}</strong>
           </div>
         ))}
       </section>

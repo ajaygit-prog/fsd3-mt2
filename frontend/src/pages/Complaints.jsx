@@ -4,6 +4,8 @@ import { deleteComplaint, getComplaints } from "../services/complaint.service";
 
 export default function Complaints() {
   const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [roll, setRoll] = useState("");
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("");
@@ -11,7 +13,8 @@ export default function Complaints() {
   useEffect(() => {
     getComplaints()
       .then(setItems)
-      .catch((err) => alert(err.message));
+      .catch((err) => setError(err.message || "Failed to load complaints"))
+      .finally(() => setLoading(false));
   }, []);
 
   async function remove(id) {
@@ -21,14 +24,14 @@ export default function Complaints() {
       await deleteComplaint(id);
       setItems(await getComplaints());
     } catch (err) {
-      alert(err.message);
+      setError(err.message || "Failed to delete complaint");
     }
   }
 
   const filtered = useMemo(() => {
     return items.filter(
       (c) =>
-        c.rollNumber.toLowerCase().includes(roll.toLowerCase()) &&
+        (c.rollNumber || "").toLowerCase().includes(roll.toLowerCase()) &&
         (!category || c.category === category) &&
         (!status || c.status === status),
     );
@@ -68,7 +71,12 @@ export default function Complaints() {
         </select>
       </div>
 
-      <ComplaintList complaints={filtered} onDelete={remove} />
+      {error && <p className="panel error">{error}</p>}
+      {loading ? (
+        <div className="panel">Loading complaints...</div>
+      ) : (
+        <ComplaintList complaints={filtered} onDelete={remove} />
+      )}
     </>
   );
 }

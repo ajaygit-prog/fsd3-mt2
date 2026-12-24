@@ -76,9 +76,29 @@ export const updateComplaint = async (req, res) => {
       return res.status(400).json({ message: "Invalid ID" });
     }
 
+    const allowedFields = [
+      "studentName",
+      "rollNumber",
+      "email",
+      "category",
+      "location",
+      "description",
+      "status",
+    ];
+    const updates = {};
+    for (const field of allowedFields) {
+      if (req.body[field] !== undefined) {
+        updates[field] = req.body[field];
+      }
+    }
+
+    if (Object.keys(updates).length === 0) {
+      return res.status(400).json({ message: "No valid fields to update" });
+    }
+
     const complaint = await Complaint.findByIdAndUpdate(
       req.params.id,
-      req.body,
+      updates,
       {
         new: true,
         runValidators: true,

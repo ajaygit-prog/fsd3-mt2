@@ -9,10 +9,16 @@ async function request(path, options = {}) {
     ...options,
   });
 
-  const data = await response.json();
+  const text = await response.text();
+  let data = null;
+  try {
+    if (text) data = JSON.parse(text);
+  } catch {
+    // non-JSON response
+  }
 
   if (!response.ok) {
-    throw new Error(data.message || "Request failed");
+    throw new Error(data?.message || `Request failed (${response.status})`);
   }
 
   return data;

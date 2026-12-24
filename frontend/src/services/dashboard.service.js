@@ -5,10 +5,16 @@ const API = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(
 
 export async function getDashboardStats() {
   const response = await fetch(`${API}/api/dashboard`);
-  const data = await response.json();
+  const text = await response.text();
+  let data = null;
+  try {
+    if (text) data = JSON.parse(text);
+  } catch {
+    // non-JSON response
+  }
 
   if (!response.ok) {
-    throw new Error(data.message);
+    throw new Error(data?.message || `Request failed (${response.status})`);
   }
 
   return data;

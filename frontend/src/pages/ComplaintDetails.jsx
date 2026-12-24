@@ -7,6 +7,9 @@ export default function ComplaintDetails() {
   const { id } = useParams();
   const [item, setItem] = useState(null);
   const [status, setStatus] = useState("Pending");
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     getComplaint(id)
@@ -14,17 +17,31 @@ export default function ComplaintDetails() {
         setItem(data);
         setStatus(data.status);
       })
-      .catch((err) => alert(err.message));
+      .catch((err) => setError(err.message || "Failed to load complaint"));
   }, [id]);
 
   async function save() {
+    setSaving(true);
+    setError("");
+    setMessage("");
     try {
       const updated = await updateComplaint(id, { status });
       setItem(updated);
-      alert("Status updated!");
+      setMessage("Status updated!");
     } catch (err) {
-      alert(err.message);
+      setError(err.message || "Failed to update status");
+    } finally {
+      setSaving(false);
     }
+  }
+
+  if (error && !item) {
+    return (
+      <div className="panel details">
+        <Link to="/complaints">Back</Link>
+        <p className="error">{error}</p>
+      </div>
+    );
   }
 
   if (!item) return <p>Loading...</p>;
@@ -63,8 +80,11 @@ export default function ComplaintDetails() {
         <option>Resolved</option>
       </select>
 
-      <button className="btn" onClick={save}>
-        Save Status
+      {error && <p className="error">{error}</p>}
+      {message && <p className="success">{message}</p>}
+
+      <button className="btn" onClick={save} disabled={saving}>
+        {saving ? "Saving..." : "Save Status"}
       </button>
     </div>
   );

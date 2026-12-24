@@ -154,6 +154,52 @@ td {
   margin-left: 10px;
 }
 
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.page-heading h1 {
+  margin: 0 0 6px;
+}
+
+.page-heading p {
+  margin: 0;
+  color: #475569;
+}
+
+.welcome a {
+  color: #2563eb;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.details p {
+  margin: 10px 0;
+}
+
+.error {
+  color: #b91c1c;
+  background: #fee2e2;
+  padding: 10px 14px;
+  border-radius: 7px;
+}
+
+.success {
+  color: #047857;
+  background: #d1fae5;
+  padding: 10px 14px;
+  border-radius: 7px;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 .footer {
   background: white;
   text-align: center;
