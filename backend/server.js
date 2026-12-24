@@ -10,10 +10,18 @@ dotenv.config();
 
 const app = express();
 
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+const envOrigins = (process.env.CLIENT_URL || "")
   .split(",")
   .map((url) => url.trim().replace(/\/$/, ""))
   .filter(Boolean);
+
+const allowedOrigins = Array.from(
+  new Set([
+    ...envOrigins,
+    "https://fsd3-mt2-1-0ubi.onrender.com",
+    "http://localhost:5173",
+  ]),
+);
 
 app.use(
   cors({

@@ -1,7 +1,11 @@
-const API = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(
-  /\/$/,
-  "",
-);
+const rawApi = import.meta.env.VITE_API_URL;
+const API = (
+  !rawApi || rawApi.includes("fsd3-mt2-9rq2.onrender.com")
+    ? import.meta.env.PROD
+      ? "https://fsd3-mt2-3-lc4j.onrender.com"
+      : "http://localhost:5000"
+    : rawApi
+).replace(/\/$/, "");
 
 export async function getDashboardStats() {
   const response = await fetch(`${API}/api/dashboard`);
